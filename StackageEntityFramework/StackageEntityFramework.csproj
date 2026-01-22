@@ -4,12 +4,34 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <Authors>Freer4</Authors>
+    <Company>Actuate Project Solutions</Company>
+    <Description>Convention-based API interaction for you SPA</Description>
+    <PackageProjectUrl>https://stackagejs.com/</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/freer4/stackage-entity-framework/</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>entity, entity framework, ef, ef core, stackage, orm, spa</PackageTags>
+    <PackageReleaseNotes>Add stackagedotnet reference</PackageReleaseNotes>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
+    <IncludeSymbols>True</IncludeSymbols>
+    <Version>1.0.1</Version>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\README.md">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.22" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="8.0.22" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="StackageDotNet" Version="1.0.3" />
   </ItemGroup>
 
 </Project>
