@@ -1,9 +1,11 @@
 ﻿using StackageDotNet.Helpers;
+using StackageDotNet.BaseClasses;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
 using System.Data;
+using StackageDotNet;
 
-namespace StackageDotNet.BaseClasses;
+namespace StackageEntityFramework.BaseClasses;
 
 
 /// <summary>
