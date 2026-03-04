@@ -1,9 +1,10 @@
-﻿using StackageDotNet.Helpers;
-using StackageDotNet.BaseClasses;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
-using System.Data;
 using StackageDotNet;
+using StackageDotNet.BaseClasses;
+using StackageDotNet.Helpers;
+using System.Data;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace StackageEntityFramework.BaseClasses;
 
@@ -47,8 +48,9 @@ public class ServiceBase<TModel, TKey> : IServiceBase<TModel, TKey>
     {
         return GetQuery(id).FirstOrDefault();
     }
-    public virtual IQueryable<TModel> GetQuery(TKey id)
+    public virtual IQueryable<TModel> GetQuery(TKey id, IQueryable<TModel>? query = null)
     {
+        query = query ?? _dynamic.AsQueryable();
         return _dynamic.Where(x => x.Id.Equals(id)).ApplyCustomProjection(_context);
     }
 
@@ -71,9 +73,10 @@ public class ServiceBase<TModel, TKey> : IServiceBase<TModel, TKey>
     {
         return GetListQuery(ids).ToList();
     }
-    public virtual IQueryable<TModel> GetListQuery(List<TKey> ids)
+    public virtual IQueryable<TModel> GetListQuery(List<TKey> ids, IQueryable<TModel>? query = null)
     {
-        return _dynamic.Where(x => ids.Any(id => id.Equals(x.Id))).ApplyCustomProjection(_context);
+        query = query ?? _dynamic.AsQueryable();
+        return query.Where(x => ids.Any(id => id.Equals(x.Id))).ApplyCustomProjection(_context);
     }
 
     /**

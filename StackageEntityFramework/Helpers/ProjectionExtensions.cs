@@ -27,7 +27,7 @@ public static class ProjectionExtensions
         = Process.GetProcesses().Where(x => x.ProcessName == "dotnet-ef").Any();
         
 
-        public static EntityTypeBuilder<TEntity> WithProjection<TEntity, TValue>(
+    public static EntityTypeBuilder<TEntity> WithProjection<TEntity, TValue>(
         this EntityTypeBuilder<TEntity> entity,
         Expression<Func<TEntity, TValue>> propExpression,
         Expression<Func<TEntity, TValue>> assignmentExpression)
